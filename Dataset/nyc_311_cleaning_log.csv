@@ -1,0 +1,19 @@
+order,step,action,values_or_rows_affected
+1,Trim text,Trimmed 32 text columns; blank strings converted to NULL,32.0
+2,Repair garbled text,Reversed Latin-1/UTF-8 mix-up in resolution_description and park_facility_name,4923.0
+3,Normalise whitespace,"Collapsed repeated spaces, non-breaking spaces -> space, curly quotes -> plain quotes",36478.0
+4,N/A -> NULL,"Converted 'N/A' text to NULL in descriptor, descriptor_2, location_type, facility_type, resolution_description",12458.0
+5,Standardise geography case,"Upper-cased borough, park_borough and city",
+6,Unify category spellings,complaint_type: 182 -> 170 distinct values,12.0
+7,Unify category spellings,descriptor: 695 -> 665 distinct values,30.0
+8,Unify category spellings,descriptor_2: 876 -> 830 distinct values,46.0
+9,Unify category spellings,location_type: 93 -> 92 distinct values,1.0
+10,Unify category spellings,resolution_description: 448 -> 447 distinct values,1.0
+11,Invalid ZIP -> NULL,ZIPs outside the NYC range (e.g. 12345) set to NULL,1.0
+12,Drop redundant column,Dropped 'location' (verified identical to longitude/latitude),1.0
+13,Add flag,invalid_date_order: rows flagged (records kept),343.0
+14,Add flag,status_closed_date_mismatch: rows flagged (records kept),370.0
+15,Add flag,update_before_created: rows flagged (records kept),1407.0
+16,Add flag,created_outside_main_period: rows flagged (records kept),1794.0
+17,Model-ready rows,Kept only tickets with a valid resolution_hours,98642.0
+18,Model-ready categories,"NULL -> 'MISSING' in complaint_type, descriptor, descriptor_2, agency, borough, location_type, address_type, open_data_channel_type",148543.0

@@ -1,0 +1,2 @@
+pyspark==4.3.0
+streamlit>=1.36,<2
